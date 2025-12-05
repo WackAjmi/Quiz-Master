@@ -50,9 +50,6 @@ class HttpClient {
   Map<String, dynamic> _handleResponse(http.Response response) {
     if (response.statusCode >= 200 && response.statusCode < 300) {
       try {
-        if (jsonDecode(response.body) is List) {
-          return {'list': jsonDecode(response.body)};
-        }
         return jsonDecode(response.body);
       } catch (e) {
         throw ApiException(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/data_repository/auth_repository.dart';
 import '../presentation/screens/login_screen.dart';
-import 'data/data_sources/auth_data_source.dart';
+import 'data/data_sources/auth_data_source.dart' hide AuthDataSource;
 import 'data/data_sources/base_data_source.dart';
 
 void main() {

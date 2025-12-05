@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'quiz_solving_screen.dart';
+import 'quiz_result_screen.dart';
+import 'student_settings_screen.dart';
 
 class StudentHomeScreen extends StatefulWidget {
   const StudentHomeScreen({super.key});
@@ -27,8 +30,31 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
           padding: EdgeInsets.all(25),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 16,
-            children: [Text('My Quizzes', style: TextStyle(fontSize: 24))],
+            children: [
+              Text('My Quizzes', style: TextStyle(fontSize: 24)),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const QuizResultScreen(),
+                    ),
+                  );
+                },
+                child: const Text('Show Quizzes Results'),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const StudentSettingsScreen(),
+                    ),
+                  );
+                },
+                child: const Text('Settings'),
+              ),
+            ],
           ),
         ),
       ),
@@ -41,7 +67,41 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
               borderRadius: BorderRadius.all(Radius.circular(8)),
             ),
             child: TextButton(
-              onPressed: () {},
+              onPressed: () async {
+                final quizCode = await showDialog<String>(
+                  context: context,
+                  builder: (context) {
+                    String code = '';
+                    return AlertDialog(
+                      title: const Text('Enter Quiz Code'),
+                      content: TextField(
+                        onChanged: (value) => code = value,
+                        decoration: const InputDecoration(hintText: 'Quiz Code'),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(null),
+                          child: const Text('Cancel'),
+                        ),
+                        TextButton(
+                          onPressed: () => Navigator.of(context).pop(code),
+                          child: const Text('Join'),
+                        ),
+                      ],
+                    );
+                  },
+                );
+
+                if (quizCode != null && quizCode.isNotEmpty) {
+                  // Cross-reference quiz code logic here
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => QuizSolvingScreen(quizCode: quizCode),
+                    ),
+                  );
+                }
+              },
               child: Text(
                 'Join a Quiz',
                 style: TextStyle(fontSize: 16, color: Colors.white),
